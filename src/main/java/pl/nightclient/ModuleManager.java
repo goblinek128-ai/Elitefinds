@@ -31,6 +31,9 @@ public final class ModuleManager {
         add("FPS", "Displays the current frame rate on the HUD.", ModuleCategory.RENDER, true, null);
         add("ModuleList", "Displays enabled NightClient modules on the HUD.", ModuleCategory.RENDER, true, null);
         add("AutoSprint", "Sprints while moving forward when allowed.", ModuleCategory.MOVEMENT, true, null);
+        add("AutoWalk", "Keeps the forward movement key pressed.", ModuleCategory.MOVEMENT, true, null);
+        add("AutoJump", "Automatically jumps while moving on the ground.", ModuleCategory.MOVEMENT, true, null);
+        add("AutoRespawn", "Requests respawn automatically after death.", ModuleCategory.PLAYER, true, null);
 
         // Planned module entries. These are visible in the GUI but intentionally not toggleable yet.
         planned("KillAura", "Automatic combat targeting.", ModuleCategory.COMBAT);
@@ -103,6 +106,24 @@ public final class ModuleManager {
 
     public static void tick(MinecraftClient client) {
         if (client.player == null || client.world == null) return;
+
+        Module autoWalk = get("AutoWalk");
+        if (autoWalk != null && autoWalk.isEnabled()) {
+            client.options.forwardKey.setPressed(true);
+        }
+
+        Module autoJump = get("AutoJump");
+        if (autoJump != null && autoJump.isEnabled()
+                && client.options.forwardKey.isPressed() && client.player.isOnGround()
+                && !client.player.isTouchingWater() && !client.player.isInLava()) {
+            client.options.jumpKey.setPressed(true);
+        }
+
+        Module autoRespawn = get("AutoRespawn");
+        if (autoRespawn != null && autoRespawn.isEnabled() && client.player.isDead()) {
+            client.player.requestRespawn();
+        }
+
         Module sprint = get("AutoSprint");
         if (sprint != null && sprint.isEnabled()) {
             boolean movingForward = client.options.forwardKey.isPressed();

@@ -22,3 +22,16 @@ Use GitHub Actions → **Build NightClient**. Download the `NightClient-1.21.11-
 Combat, Movement, Render, Player, World, Misc and Client categories include the requested module names. They are listed for the next implementation phase; they are not advertised as working features.
 
 Minecraft 1.21.11, Fabric, Java 21.
+
+
+## Implemented in this build
+
+- FullBright (restores the previous gamma value when disabled)
+- Coordinates, FPS and ModuleList HUD entries
+- AutoSprint
+- AutoWalk
+- AutoJump
+- AutoRespawn
+
+The other catalogue entries remain visible as planned modules and are not active yet.
+The ClickGUI includes a live search field that filters module names, descriptions and categories.
