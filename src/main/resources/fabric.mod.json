@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "nightclient",
+  "version": "${version}",
+  "name": "NightClient",
+  "description": "A modular Fabric client project for Minecraft 1.21.4.",
+  "authors": ["NightClient"],
+  "environment": "client",
+  "entrypoints": {
+    "client": ["pl.nightclient.NightClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
