@@ -16,6 +16,8 @@ public class NightClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ModuleManager.registerDefaults();
+        HudOverlay.register();
+
         KeyBinding.Category category = KeyBinding.Category.create(
                 Identifier.of("nightclient", "main")
         );
@@ -27,9 +29,12 @@ public class NightClient implements ClientModInitializer {
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
+            ModuleManager.tick(client);
             while (openGuiKey.wasPressed()) {
                 if (client.currentScreen == null) {
                     client.setScreen(new ClickGuiScreen());
+                } else if (client.currentScreen instanceof ClickGuiScreen) {
+                    client.setScreen(null);
                 }
             }
         });
