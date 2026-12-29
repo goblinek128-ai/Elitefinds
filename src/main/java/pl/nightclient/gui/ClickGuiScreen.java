@@ -20,7 +20,7 @@ public final class ClickGuiScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        renderBackground(context, mouseX, mouseY, delta);
+        context.fill(0, 0, width, height, 0x99000000);
 
         int left = (width - PANEL_WIDTH) / 2;
         int top = Math.max(24, (height - 300) / 2);
