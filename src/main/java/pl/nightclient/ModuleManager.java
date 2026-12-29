@@ -9,6 +9,8 @@ import java.util.function.Consumer;
 public final class ModuleManager {
     private static final List<Module> MODULES = new ArrayList<>();
     private static double previousGamma = -1.0;
+    private static boolean autoWalkApplied;
+    private static boolean savedForwardPressed;
 
     private ModuleManager() {}
 
@@ -53,7 +55,6 @@ public final class ModuleManager {
         planned("Spider", "Wall-climbing movement mode.", ModuleCategory.MOVEMENT);
         planned("Dolphin", "Water movement helper.", ModuleCategory.MOVEMENT);
         planned("SafeWalk", "Edge-walking assistance.", ModuleCategory.MOVEMENT);
-        planned("AutoWalk", "Automatic forward movement.", ModuleCategory.MOVEMENT);
         planned("ToggleSneak", "Toggle-sneak option.", ModuleCategory.MOVEMENT);
 
         planned("ESP", "Highlights selected entities.", ModuleCategory.RENDER);
@@ -72,7 +73,6 @@ public final class ModuleManager {
         planned("FastPlace", "Faster block placement option.", ModuleCategory.PLAYER);
         planned("FastBreak", "Faster block breaking option.", ModuleCategory.PLAYER);
         planned("InventoryMove", "Movement while inventory screens are open.", ModuleCategory.PLAYER);
-        planned("AutoRespawn", "Automatically respawns after death.", ModuleCategory.PLAYER);
         planned("AutoReconnect", "Reconnect helper.", ModuleCategory.PLAYER);
 
         planned("Nuker", "Area block-breaking utility.", ModuleCategory.WORLD);
@@ -105,18 +105,29 @@ public final class ModuleManager {
     }
 
     public static void tick(MinecraftClient client) {
-        if (client.player == null || client.world == null) return;
+        if (client.options == null) return;
 
         Module autoWalk = get("AutoWalk");
-        if (autoWalk != null && autoWalk.isEnabled()) {
-            client.options.forwardKey.setPressed(true);
+        boolean walkEnabled = autoWalk != null && autoWalk.isEnabled()
+                && client.player != null && client.world != null;
+        if (walkEnabled && !autoWalkApplied) {
+            savedForwardPressed = client.options.forwardKey.isPressed();
+            autoWalkApplied = true;
         }
+        if (walkEnabled) {
+            client.options.forwardKey.setPressed(true);
+        } else if (autoWalkApplied) {
+            client.options.forwardKey.setPressed(savedForwardPressed);
+            autoWalkApplied = false;
+        }
+
+        if (client.player == null || client.world == null) return;
 
         Module autoJump = get("AutoJump");
         if (autoJump != null && autoJump.isEnabled()
                 && client.options.forwardKey.isPressed() && client.player.isOnGround()
                 && !client.player.isTouchingWater() && !client.player.isInLava()) {
-            client.options.jumpKey.setPressed(true);
+            client.player.jump();
         }
 
         Module autoRespawn = get("AutoRespawn");

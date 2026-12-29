@@ -107,7 +107,7 @@ public final class ClickGuiScreen extends Screen {
         ctx.drawText(textRenderer, query().isEmpty() ? categoryLabel(selected) : "Search results",
                 contentX, y + 96, 0xFFF2F2F5, true);
         ctx.drawText(textRenderer, query().isEmpty()
-                        ? "Manage modules and client features"
+                        ? implementedCount() + " active modules  /  " + ModuleManager.getModules().size() + " total"
                         : "Matching modules across all categories",
                 contentX, y + 113, 0xFF858795, false);
 
@@ -150,7 +150,7 @@ public final class ClickGuiScreen extends Screen {
                 ctx.drawText(textRenderer, enabled ? "ON" : "OFF",
                         sx - 1, sy - 12, enabled ? 0xFFFF8C98 : 0xFF777987, false);
             } else {
-                ctx.drawText(textRenderer, "SOON", sx + 3, sy + 6, 0xFF777987, false);
+                ctx.drawText(textRenderer, "PLANNED", sx - 3, sy + 6, 0xFF777987, false);
             }
         }
 
@@ -175,6 +175,12 @@ public final class ClickGuiScreen extends Screen {
             }
         }
         return result;
+    }
+
+    private int implementedCount() {
+        int count = 0;
+        for (Module module : ModuleManager.getModules()) if (module.isImplemented()) count++;
+        return count;
     }
 
     private int countFor(ModuleCategory category) {
