@@ -1,37 +1,18 @@
-# NightClient — Minecraft 1.21.11 / Fabric
+# TreeFarm (Fabric 1.21.4)
 
-This repository contains the NightClient Fabric project and a ClickGUI module catalogue.
+Bot: skrzynka -> bone meal -> dispenser -> sadzonka -> drewno.
 
 ## Build
-Use GitHub Actions → **Build NightClient**. Download the `NightClient-1.21.11-Fabric` artifact from the completed workflow.
+Wrzuć projekt na GitHuba -> zakładka Actions -> `build` -> pobierz artefakt `treefarm-jar`
+(plik `treefarm-1.0.0.jar`). Wrzuć do `mods/` razem z Fabric API.
 
-## Controls
-- Right Shift opens/closes the ClickGUI.
-- Select a category in the sidebar.
-- Implemented modules can be toggled.
-- Entries marked `PLANNED` are catalogue placeholders and do not run yet.
+## Ustawienie farmy
+- Dispenser stoi tak, żeby celował w blok, w którym ma rosnąć sadzonka (pod nią musi być ziemia/trawa).
+- Obok dispensera przycisk (najlepiej) albo dźwignia, którym da się go odpalić.
+- Skrzynka z bone mealem i sadzonkami (obie rzeczy mogą być w jednej).
+- Stań tak, żeby skrzynka, dispenser i przycisk były w zasięgu ręki (~4 bloki).
 
-## Implemented
-- FullBright
-- AutoSprint
-- Coordinates HUD
-- FPS HUD
-- ModuleList HUD
-
-## Planned catalogue
-Combat, Movement, Render, Player, World, Misc and Client categories include the requested module names. They are listed for the next implementation phase; they are not advertised as working features.
-
-Minecraft 1.21.11, Fabric, Java 21.
-
-
-## Implemented in this build
-
-- FullBright (restores the previous gamma value when disabled)
-- Coordinates, FPS and ModuleList HUD entries
-- AutoSprint
-- AutoWalk
-- AutoJump
-- AutoRespawn
-
-The other catalogue entries remain visible as planned modules and are not active yet.
-The ClickGUI includes a live search field that filters module names, descriptions and categories.
+## Użycie
+- `J` - menu. Kliknij przycisk (np. SKRZYNKA), potem PRAWYM na blok w świecie.
+- `K` - start/stop.
+- Config: `config/treefarm.json`.
